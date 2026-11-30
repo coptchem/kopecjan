@@ -1,0 +1,41 @@
+name: RAG evaluation
+
+# Manual run: retrieval metrics plus the model answers, including the "nevím" cases
+# (tests/rag/eval.json). Calls Claude Haiku about 40 times, a few cents at most.
+# Needs the ANTHROPIC_API_KEY secret (a separate key with a low spend limit).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: .cache/models
+          key: embed-model-multilingual-e5-small-q8
+      - name: Evaluation
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: pnpm eval:rag --out eval-report.md
+      - name: Job summary
+        if: always()
+        run: test -f eval-report.md && cat eval-report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rag-eval-report
+          path: eval-report.md
+          if-no-files-found: ignore
