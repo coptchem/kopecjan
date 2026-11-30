@@ -10,7 +10,7 @@ export const DEFAULT_K = 6;
 export const MAX_PER_DOC = 3;
 export const PRIORITY_BOOST = 0.01;
 /**
- * Tuned for multilingual-e5-small on tests/rag/questions.json: answerable questions score
+ * Tuned for multilingual-e5-small on tests/rag/eval.json: answerable questions score
  * 0.787 and up, clearly off-topic ones 0.781 and below (2026-11-23, CV only). Re-tune with
  * `pnpm test:rag --verbose` when content grows. Borderline questions that pass go to the
  * model, which answers NO_ANSWER when the sources do not cover them.

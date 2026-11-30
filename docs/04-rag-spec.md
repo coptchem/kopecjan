@@ -43,7 +43,7 @@ Windows note: Windows ships its own `onnxruntime.dll` (Windows ML) in System32, 
 
 - `k = 6`, cosine similarity, score boosted by `priority * 0.01`.
 - Deduplicate chunks from the same document when more than 3 would be returned from one slug (keep the top 3).
-- Threshold: if the best raw similarity is below `RAG_SCORE_THRESHOLD` (default `0.784`, tuned on `tests/rag/questions.json` for e5, whose scores sit in a narrow 0.75 to 0.90 band; re-tune with `pnpm test:rag --verbose` when content grows) → return `fallback` immediately without calling Claude. This saves money on off-topic questions and makes the fallback deterministic.
+- Threshold: if the best raw similarity is below `RAG_SCORE_THRESHOLD` (default `0.784`, tuned on `tests/rag/eval.json` for e5, whose scores sit in a narrow 0.75 to 0.90 band; re-tune with `pnpm test:rag --verbose` when content grows) → return `fallback` immediately without calling Claude. This saves money on off-topic questions and makes the fallback deterministic.
 - Context budget: concatenate chunks until roughly 2 500 tokens, numbered `[1]` to `[k]` with their title.
 
 ## Generation (`lib/rag/prompt.ts`, Claude API)
@@ -118,7 +118,7 @@ Responses:
 
 ## Evaluation (`tests/rag/`)
 
-A small golden set, `tests/rag/questions.json`: 20 to 30 questions in EN and CS with the expected source slug(s) and, for a few, a phrase that must appear in the answer, plus 5 off-topic questions that must hit the fallback. `pnpm test:rag` runs retrieval only (no LLM, deterministic) in CI and checks that the expected slug is in the top 3; a manual `pnpm test:rag --live` also calls the model and prints answers for review. Re-run after every content change.
+Evaluation set `tests/rag/eval.json`: answerable questions in EN and CS with the expected source slug(s), and "nevím" questions (in-domain facts the documents do not contain, off-topic questions, prompt injection), each marked whether the threshold or the model must stop it. `pnpm test:rag` runs retrieval only (no LLM, deterministic) in CI: it reports hit@1, hit@3, MRR and the score gap, and fails when hit@3 drops below 90 %, an answerable question is cut by the threshold, or an off-topic question marked `threshold` passes it. `pnpm eval:rag` also calls the model and checks that answerable questions are answered with a correct source and that the "nevím" questions get NO_ANSWER. Re-run after every content change.
 
 ## Bot protection (added in M3)
 
