@@ -18,7 +18,8 @@
     "check-dashes": "tsx scripts/check-dashes.ts",
     "index": "tsx scripts/build-index.ts",
     "index:docker": "bash scripts/index-docker.sh",
-    "test:rag": "tsx scripts/test-rag.ts"
+    "test:rag": "tsx scripts/test-rag.ts",
+    "eval:rag": "tsx scripts/test-rag.ts --answers"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.12.0",

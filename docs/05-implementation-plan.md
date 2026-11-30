@@ -27,7 +27,7 @@ Acceptance: pixel-close to the design artboards at 1440 and 390 in both themes a
 - `content/` structure from `docs/06-content-guide.md`; `content/cv/cv-en.md` and `cv-cs.md` written from the PDFs (verbatim structure, no additions). Other documents start as templates with `[TODO]` markers that Jan fills in.
 - `scripts/build-index.ts` with chunking, caching, front matter validation (fail on missing `title`, `slug`, `lang`, `kind`).
 - `lib/rag/index.ts` loads `data/index.json` once (module scope). `lib/rag/retrieve.ts` with cosine search, boost, dedupe, threshold.
-- `tests/rag/questions.json` first version (at least 12 questions answerable from the CV alone) and `pnpm test:rag`.
+- `tests/rag/eval.json` first version (at least 12 questions answerable from the CV alone) and `pnpm test:rag`.
 
 Acceptance: index builds from the CV documents; retrieval test passes for CV questions in EN and CS; `[TODO]` documents are excluded from the index until filled (front matter `draft: true`).
 
@@ -58,7 +58,7 @@ Acceptance: production URL serves both locales over HTTPS with the headers above
 
 ## M6 Content fill and tuning (Jan + Claude Code)
 
-- Jan fills the `[TODO]` documents (see `docs/06`). Claude Code rebuilds the index, extends `tests/rag/questions.json`, tunes `k`, threshold and chunk size against the golden set, and reviews answers for the four suggested chips in both languages.
+- Jan fills the `[TODO]` documents (see `docs/06`). Claude Code rebuilds the index, extends `tests/rag/eval.json`, tunes `k`, threshold and chunk size against the golden set, and reviews answers for the four suggested chips in both languages.
 - Replace the IČO placeholder in `messages/*.json`.
 - Optional: analytics, `llms.txt`, a `/cv` redirect to the PDF.
 

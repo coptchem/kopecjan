@@ -60,7 +60,8 @@ pnpm lint                eslint + prettier --check + tsc --noEmit
 pnpm test                vitest run
 pnpm test:e2e            playwright test
 pnpm index               tsx scripts/build-index.ts   (local model; on Windows use pnpm index:docker)
-pnpm test:rag            retrieval check against tests/rag/questions.json
+pnpm test:rag            retrieval eval against tests/rag/eval.json (CI gate)
+pnpm eval:rag            retrieval + answers incl. "nevím" cases (calls Claude, needs ANTHROPIC_API_KEY)
 ```
 
 Use `pnpm`. Node 22 LTS.
