@@ -64,7 +64,7 @@
       "type": "answer",
       "slugs": ["faq-recruiters", "profile"]
     },
-    { "q": "Can you tell me about Jan's family?", "type": "answer", "slugs": ["boundaries"] },
+    { "q": "Can you tell me about Jan's family?", "type": "nevim", "by": "model" },
     {
       "q": "What was Jan's salary at his previous job?",
       "type": "answer",
