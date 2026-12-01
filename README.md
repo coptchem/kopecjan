@@ -5,6 +5,38 @@ Personal website and online business card of Jan Kopecký. One page, EN + CS, li
 
 Specification lives in `docs/`, rules for contributors (human or Claude Code) in `CLAUDE.md`.
 
+Live: https://kopecjan.cz
+
+![kopecjan.cz](docs/screenshot.png)
+
+## How this repo was built
+
+The code was written by Claude Code from the specification in `docs/` and the rules in `CLAUDE.md`. Jan wrote
+the brief and the content, made the decisions that are hard to reverse (stack, hosting, embeddings, data
+schema), reviewed every change and verified it against the acceptance criteria and the live site. Claude Code
+works with the project agents in `.claude/agents/` (planner, developer, qa, security) and the hooks in
+`.claude/settings.json`, which run lint and the dash check before every commit. CI repeats the checks on every
+push: lint, unit tests, the RAG eval, build and Playwright.
+
+## Evals
+
+The assistant is checked against `tests/rag/eval.json`: 29 questions it should answer (EN and CS, each with the
+expected source document) and 18 it should decline with "I don't know" (facts the documents do not contain,
+off-topic questions, prompt injection).
+
+|                                                     | result (2026-12-01)                                                                   |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| retrieval: expected document in the top 3 (hit@3)   | 97 % (28/29)                                                                          |
+| retrieval: expected document first (hit@1), MRR     | 72 % (21/29), 0.848                                                                   |
+| answerable questions answered with a correct source | 100 % (29/29)                                                                         |
+| "I don't know" questions declined                   | 100 % (18/18): 6 by the score threshold (0.784) without a model call, 12 by the model |
+
+- `pnpm test:rag` runs the retrieval part with no LLM call and is a CI gate: hit@3 at least 90 %, no answerable
+  question cut by the threshold, no off-topic question passing it. Known miss: "Does Jan have experience with
+  WordPress?" (the CV chunk ranks 4th).
+- `pnpm eval:rag` (manual workflow "RAG evaluation") also calls Claude and checks the answers and the
+  NO_ANSWER behaviour. One run costs about 70k Haiku tokens.
+
 ## Run locally
 
 ```

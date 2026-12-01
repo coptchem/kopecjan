@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-11-23. Step 1 (the website) is live on https://kopecjan.cz. Step 2 (the assistant, M2 to M4)
+Last update: 2026-12-01. Step 1 (the website) is live on https://kopecjan.cz. Step 2 (the assistant, M2 to M4)
 is live too since 2026-11-23 (merged to `main`, `NEXT_PUBLIC_CHAT_ENABLED=true` on the server). Until the
 drafts in `content/` are filled, it answers from the CV only.
 
@@ -19,6 +19,7 @@ no public link (its beta sits behind basic auth), so project links are optional 
 | M3 Assistant API | done | `/api/ask` (SSE, Claude Haiku 5.5), `/api/challenge` (proof of work), rate limits, request log; 30 unit tests |
 | M4 Chat UI | done | 7 states, keyboard, aria-live, Stop, Retry; Playwright covers every state on desktop and mobile (27 tests) |
 | M5 Deployment | mostly | Hetzner server, Docker Compose, Caddy with Let's Encrypt (valid to 2027-02-21), HSTS, security headers, SSH hardened. Open: deploy workflow (manual `git pull && docker compose up -d --build` for now), CSP |
+| Evals and agent setup | done | 2026-12-01: `tests/rag/eval.json` (29 answerable, 18 "nevím"), retrieval metrics in CI, manual model eval workflow (29/29 answered, 18/18 declined); `.claude/agents/` and `.claude/settings.json` hooks committed; results in README. Open: WordPress question ranks the CV chunk 4th |
 | M6 Content fill | open | Jan fills the draft templates in `content/` (see below) |
 
 ## Checks run on 2026-11-23
