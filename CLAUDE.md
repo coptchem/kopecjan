@@ -4,6 +4,7 @@ Personal website and online business card of Jan Kopecký, Senior Full-Stack Eng
 One page, EN + CS, light + dark, with a small RAG assistant ("Ask about Jan") that answers questions about Jan from his own documents.
 
 Design reference (source of truth for look, layout and copy): https://claude.ai/artifact/6x5SDzaVhc7gdNyLBYreJE
+(private Claude artifact; the live result is https://kopecjan.cz, screenshot in `docs/screenshot.png`).
 Specification lives in `docs/`. Read `docs/01-overview.md` first, then the doc for the milestone you work on.
 
 ## Stack (decided, do not swap without asking)
@@ -78,6 +79,6 @@ Use `pnpm`. Node 22 LTS.
 
 - Work milestone by milestone as defined in `docs/05-implementation-plan.md`. Do not start M(n+1) before M(n) passes its acceptance criteria.
 - Before coding a section, open the design artifact link above and match spacing, sizes and states from it. The design is the spec for visuals; this file and `docs/` are the spec for behaviour.
-- Suggested agent split (matches Jan's usual setup): `planner` (reads docs, writes the task list for the milestone), `developer` (implements), `qa` (runs lint, tests, Lighthouse, checks the acceptance criteria and the hard rules above), `security` (reviews `/api/ask`, rate limiting, prompt injection, secrets). Definitions can live in `.claude/agents/`.
-- Suggested hooks: pre-commit runs `pnpm lint` and `scripts/check-dashes.ts`; post-edit on `content/**` reminds to run `pnpm index`.
+- Agents live in `.claude/agents/`: `planner` (reads docs, writes the task list and acceptance criteria, no edits), `developer` (implements, keeps lint, tests and the RAG eval green), `qa` (runs lint, tests, the RAG eval and Lighthouse, checks the acceptance criteria and the hard rules above, reports with evidence, no fixes), `security` (reviews `/api/ask`, rate limiting, bot protection, prompt injection, secrets, headers, no fixes).
+- Hooks live in `.claude/settings.json` (scripts in `.claude/hooks/`): before `git commit` Claude runs `scripts/check-dashes.ts` and `pnpm lint`, and a failure blocks the commit; after an edit in `content/**` Claude is reminded to rebuild the index and run `pnpm test:rag`.
 - When something in the docs is ambiguous, pick the simpler option, state the assumption in the PR description, and continue. Ask only when a decision is hard to reverse (schema of `data/index.json`, URL structure, hosting).
