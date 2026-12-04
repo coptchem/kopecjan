@@ -37,7 +37,10 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // Static one-off page kept in public/o2-voicebot/index.html, reachable without the file name.
-    return [{ source: "/o2-voicebot", destination: "/o2-voicebot/index.html" }];
+    return [
+      { source: "/o2-voicebot", destination: "/o2-voicebot/index.html" },
+      { source: "/o2-guard", destination: "/o2-guard/index.html" },
+    ];
   },
 };
 
