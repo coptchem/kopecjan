@@ -35,6 +35,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
+  async rewrites() {
+    // Static one-off page kept in public/o2-voicebot/index.html, reachable without the file name.
+    return [{ source: "/o2-voicebot", destination: "/o2-voicebot/index.html" }];
+  },
 };
 
 export default withNextIntl(nextConfig);
