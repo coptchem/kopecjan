@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-01. Step 1 (the website) is live on https://kopecjan.cz. Step 2 (the assistant, M2 to M4)
+Last update: 2026-12-08. Step 1 (the website) is live on https://kopecjan.cz. Step 2 (the assistant, M2 to M4)
 is live too since 2026-11-23 (merged to `main`, `NEXT_PUBLIC_CHAT_ENABLED=true` on the server). Until the
 drafts in `content/` are filled, it answers from the CV only.
 
@@ -10,6 +10,9 @@ counts only kopecjan.cz (`data-domains`); browsers with ad blockers are not coun
 
 Copy changes on 2026-11-23: the chat hint no longer says answers may contain mistakes; TAO Real Estate has
 no public link (its beta sits behind basic auth), so project links are optional in `messages/*.json`.
+
+Copy change on 2026-12-08: the Flatter.cz project is shown as "Real Estate monitor" without a public link; every
+reference to flatter.cz was removed from `messages/` and `content/` (the FAQ chunks were re-indexed).
 
 | Milestone | State | Notes |
 | --- | --- | --- |
@@ -60,7 +63,7 @@ no public link (its beta sits behind basic auth), so project links are optional 
 All in `content/`, marked `draft: true` and skipped by the index until filled:
 
 - `about/profile.md`: who Jan is, what he wants next
-- `projects/flatter.md`, `projects/tao-real-estate.md`: problem, what Jan built, architecture, numbers, lessons
+- `projects/real-estate-monitor.md`, `projects/tao-real-estate.md`: problem, what Jan built, architecture, numbers, lessons
 - `experience/freelance.md`, `msd.md`, `ceska-pojistovna.md`, `ministry.md`: role, team, deliverables, why he moved on
 - `how-i-work/claude-code.md`, `how-i-work/process.md`
 - `faq/recruiters-en.md`, `faq/clients-cs.md`: availability, employment form, rates, remote, time zone

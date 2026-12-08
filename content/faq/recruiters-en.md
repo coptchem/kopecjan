@@ -37,10 +37,10 @@ A: Jan works with AI tools every day: Claude Code by Anthropic, ChatGPT and Goog
 Examples of what he has built with AI:
 
 - the RAG assistant "Ask about Jan" on this website, which answers questions about Jan only from his own documents,
-- a system for data consistency checks and data extraction for the Flatter project (flatter.cz),
+- a system for data consistency checks and data extraction for the Real Estate monitor project (Jan's own real estate market monitoring SaaS),
 - automated processing of PDF documents from the Czech insolvency register (ISIR) for a law firm,
 - automated daily scraping and processing of retail chains' promotional flyers for levne.pitpivo.cz (the Pivo v akci project).
 
 ### Q: Can Jan share code samples or references?
 
-A: Yes. His public code is on GitHub: https://github.com/coptchem (for example the source code of this website and its assistant). Live projects and client websites he built: https://www.flatter.cz/, https://pitpivo.cz/, https://levne.pitpivo.cz/, https://tisknive3d.cz/ and https://m-eng.cz/.
+A: Yes. His public code is on GitHub: https://github.com/coptchem (for example the source code of this website and its assistant). Live projects and client websites he built: https://pitpivo.cz/, https://levne.pitpivo.cz/, https://tisknive3d.cz/ and https://m-eng.cz/.

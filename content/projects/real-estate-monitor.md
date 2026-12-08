@@ -1,16 +1,15 @@
 ---
-title: Flatter.cz
-slug: flatter
+title: Real Estate monitor
+slug: real-estate-monitor
 lang: en
 kind: project
-url: https://flatter.cz
 priority: 1
 draft: true
 ---
 
 ## What it is
 
-Flatter.cz is Jan's own subscription SaaS for real estate market monitoring. Jan develops and runs it himself: data pipeline, frontend, backend and e-mail notifications.
+Real Estate monitor is Jan's own subscription SaaS for real estate market monitoring. Jan develops and runs it himself: data pipeline, frontend, backend and e-mail notifications.
 
 [TODO: the problem it solves, for whom, since when, how it is sold (subscription tiers if public)]
 
@@ -34,10 +33,10 @@ The stack includes React, Vite, Tailwind CSS, Node.js, Python and MySQL.
 
 ## Typical questions
 
-### Q: How does Flatter collect data?
+### Q: How does Real Estate monitor collect data?
 
 A: [TODO]
 
-### Q: Is Flatter profitable, how many users does it have?
+### Q: Is Real Estate monitor profitable, how many users does it have?
 
 A: [TODO: or "Jan shares this on request"]

@@ -113,12 +113,10 @@
     "sourceCode": "Source code",
     "items": [
       {
-        "name": "Flatter.cz",
+        "name": "Real Estate monitor",
         "badge": "SaaS",
         "desc": "Subscription SaaS for real estate market monitoring: data pipeline, frontend, backend and e-mail notifications.",
-        "tags": ["React", "Vite", "Tailwind", "Node.js", "Python", "MySQL"],
-        "linkLabel": "flatter.cz",
-        "href": "https://flatter.cz"
+        "tags": ["React", "Vite", "Tailwind", "Node.js", "Python", "MySQL"]
       },
       {
         "name": "TAO Real Estate",
