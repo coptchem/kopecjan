@@ -20,18 +20,18 @@ Input: every `content/**/*.md`. Each file has YAML front matter:
 
 ```yaml
 ---
-title: Flatter.cz                # shown on the source chip
-slug: flatter                    # stable id
+title: TAO Real Estate           # shown on the source chip
+slug: tao-real-estate            # stable id
 lang: en                         # en | cs
 kind: project                    # cv | project | experience | faq | how-i-work | about
-url: https://flatter.cz          # optional, chip links here; otherwise chip links to #projects or the CV PDF
+url: https://taoreal.cz          # optional, chip links here; otherwise chip links to #projects or the CV PDF
 priority: 1                      # optional, 0..2, adds a small boost to the score (CV = 2)
 ---
 ```
 
 Chunking rules:
 - Split on headings (`##`, `###`); within a section split on blank lines so that a chunk is 80 to 400 tokens. Merge tiny paragraphs with the previous one. Never split a Q&A pair (a `### Q: ...` heading and its answer stay together).
-- Prefix every chunk's text with its document title and heading path (`"Flatter.cz > Architecture > ..."`) before embedding. This is what makes short chunks retrievable.
+- Prefix every chunk's text with its document title and heading path (`"TAO Real Estate > Architecture > ..."`) before embedding. This is what makes short chunks retrievable.
 - Store per chunk: `id`, `slug`, `title`, `kind`, `lang`, `url`, `heading`, `text` (without the prefix), `embedding` (number[]), `priority`.
 - Output `data/index.json`: `{ "model": "Xenova/multilingual-e5-small", "dimensions": 384, "builtAt": ISO, "chunks": [...] }`. Commit it. The build script is idempotent and skips re-embedding chunks whose `sha256(text)` is unchanged (cache in `data/.embed-cache.json`, also committed).
 
@@ -71,7 +71,7 @@ Rules:
    listing only the source numbers you actually used.
 
 Sources:
-[1] Flatter.cz > Overview
+[1] TAO Real Estate > Overview
 ...
 ```
 

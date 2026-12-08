@@ -15,7 +15,7 @@ content/
   about/profile.md         who Jan is in 10 lines, how he describes himself, what he wants next
   how-i-work/claude-code.md
   how-i-work/process.md
-  projects/flatter.md
+  projects/real-estate-monitor.md
   projects/tao-real-estate.md
   projects/ask-about-jan.md
   experience/freelance.md
@@ -33,11 +33,11 @@ Template `content/projects/<slug>.md`:
 
 ```markdown
 ---
-title: Flatter.cz
-slug: flatter
+title: TAO Real Estate
+slug: tao-real-estate
 lang: en
 kind: project
-url: https://flatter.cz
+url: https://taoreal.cz
 priority: 1
 ---
 
@@ -57,9 +57,9 @@ Only what you are happy to publish: listings monitored, users, uptime, e-mails p
 2 to 4 short paragraphs: what was difficult, what you would do differently, what you are proud of.
 
 ## Typical questions
-### Q: How does Flatter collect data?
+### Q: How does TAO Real Estate check the cadastre?
 A: ...
-### Q: Is Flatter profitable / how many users?
+### Q: Is TAO Real Estate profitable / how many users?
 A: ... (or "Jan shares this on request")
 ```
 
@@ -126,7 +126,7 @@ Answer each as you would in a first call. Suggested questions:
 - Jak probíhá spolupráce: úvodní hovor, specifikace, odhad, milníky, fakturace, předání a provoz.
 - Orientační ceny nebo "na vyžádání".
 - Technologie, které preferuje, a kdy doporučí něco jiného.
-- Reference a ukázky (Flatter.cz, TAO Real Estate).
+- Reference a ukázky (Real Estate monitor, TAO Real Estate).
 - Dostupnost a kapacita.
 
 ## 6. Boundaries (`faq/boundaries.md`)

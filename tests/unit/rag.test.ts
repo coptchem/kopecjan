@@ -12,12 +12,12 @@ const doc = (front: string, body: string) =>
 describe("parseDocument", () => {
   it("reads front matter", () => {
     const d = doc(
-      "title: Flatter.cz\nslug: flatter\nlang: en\nkind: project\npriority: 1\ndraft: true",
+      "title: TAO Real Estate\nslug: tao-real-estate\nlang: en\nkind: project\npriority: 1\ndraft: true",
       "Hi",
     );
     expect(d).toMatchObject({
-      title: "Flatter.cz",
-      slug: "flatter",
+      title: "TAO Real Estate",
+      slug: "tao-real-estate",
       lang: "en",
       kind: "project",
       priority: 1,

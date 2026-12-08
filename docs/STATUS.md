@@ -11,8 +11,8 @@ counts only kopecjan.cz (`data-domains`); browsers with ad blockers are not coun
 Copy changes on 2026-11-23: the chat hint no longer says answers may contain mistakes; TAO Real Estate has
 no public link (its beta sits behind basic auth), so project links are optional in `messages/*.json`.
 
-Copy change on 2026-12-08: the Flatter.cz project is shown as "Real Estate monitor" without a public link; every
-reference to flatter.cz was removed from `messages/` and `content/` (the FAQ chunks were re-indexed).
+Copy change on 2026-12-08: the real estate monitoring SaaS is shown as "Real Estate monitor" without a public
+link; its former domain was removed from the whole repository, including docs and test fixtures (FAQ chunks re-indexed).
 
 | Milestone | State | Notes |
 | --- | --- | --- |

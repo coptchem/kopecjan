@@ -29,7 +29,7 @@ Recruiter / hiring manager:
 
 Czech client:
 - Co umí postavit na míru, jak probíhá zakázka, reference.
-- Co je Flatter.cz a TAO Real Estate.
+- Co je Real Estate monitor a TAO Real Estate.
 
 Both groups should be able to get these answers from the assistant without scrolling, and the sources should let them verify.
 
