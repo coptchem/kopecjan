@@ -5,6 +5,12 @@
 # Deploy or update:
 #   cd /opt/kopecjan && git pull && docker compose up -d --build
 #
+# After a change to deploy/Caddyfile: git pull replaces the file with a new inode, but the
+# running container keeps the old one in its bind mount, so `caddy reload` inside it sees no change.
+# Either recreate Caddy (docker compose up -d --force-recreate caddy, a few seconds of downtime) or
+# reload without downtime from the host copy:
+#   docker exec -i kopecjan-caddy-1 caddy reload --config - --adapter caddyfile < deploy/Caddyfile
+#
 # Runtime secrets (ANTHROPIC_API_KEY, limits) live in /opt/kopecjan/.env, never in git.
 
 services:
