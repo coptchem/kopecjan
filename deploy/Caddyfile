@@ -28,3 +28,20 @@ kopecjan.cz {
 	# Caddy sets X-Forwarded-For to the real client IP; the app's rate limit reads it.
 	reverse_proxy web:3000
 }
+
+# MCP server (Flatter price estimate), a separate compose project in /opt/mcp on this Docker
+# network (repo coptchem/mcp). The app itself answers 404 outside /mcp and /healthz and 401
+# without its bearer token, so Caddy only terminates TLS and caps the body size.
+mcp.kopecjan.cz {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	# MCP JSON-RPC requests are small.
+	request_body {
+		max_size 64KB
+	}
+
+	reverse_proxy mcp:3000
+}

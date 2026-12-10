@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-08. Step 1 (the website) is live on https://kopecjan.cz. Step 2 (the assistant, M2 to M4)
+Last update: 2026-12-10. Step 1 (the website) is live on https://kopecjan.cz. Step 2 (the assistant, M2 to M4)
 is live too since 2026-11-23 (merged to `main`, `NEXT_PUBLIC_CHAT_ENABLED=true` on the server). Until the
 drafts in `content/` are filled, it answers from the CV only.
 
@@ -13,6 +13,10 @@ no public link (its beta sits behind basic auth), so project links are optional 
 
 Copy change on 2026-12-08: the real estate monitoring SaaS is shown as "Real Estate monitor" without a public
 link; its former domain was removed from the whole repository, including docs and test fixtures (FAQ chunks re-indexed).
+
+Infrastructure on 2026-12-10: the same Caddy now also serves `mcp.kopecjan.cz` (site block in `deploy/Caddyfile`),
+proxying to the MCP server container from the separate `coptchem/mcp` compose project in `/opt/mcp`, which joins
+this stack's Docker network. Nothing in the website changed.
 
 | Milestone | State | Notes |
 | --- | --- | --- |
